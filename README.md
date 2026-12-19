@@ -200,4 +200,8 @@ requirements-dev.txt    Development and test dependencies
 
 ## License
 
-No license file is currently included. Unless a license is added, all rights remain with the copyright holder; do not assume the code is licensed for reuse, redistribution, or modification. Add a suitable open-source license if you intend to grant those permissions.
+All rights reserved. See [`LICENSE`](./LICENSE) for the terms.
+
+## Attribution
+
+This project was made by **Yossif Alkfas**. Phone number: **01270903132**.
