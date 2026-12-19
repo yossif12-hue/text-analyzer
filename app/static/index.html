@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="Yossif Alkfas">
+  <title>Text Analyzer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2334d399%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%230b1210%27 font-family=%27Arial%27%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand"><span class="logo">T</span> Text Analyzer</div>
+      <div class="by">by Yossif Alkfas</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>Understand any text in seconds.</h1>
+      <p>Paste something or drop in a file. You'll get word and sentence counts, the most used words,
+         the language, key phrases and the overall mood. Works with English and Arabic.</p>
+    </section>
+
+    <section class="card">
+      <textarea id="text" dir="auto" rows="9" placeholder="Paste or type your text here…"></textarea>
+      <div class="row between">
+        <span id="counter" class="muted">0 characters</span>
+        <span class="muted hint">Ctrl + Enter to analyze</span>
+      </div>
+
+      <div class="options">
+        <label>Top words
+          <input type="number" id="topN" value="10" min="1" max="100">
+        </label>
+        <label>Keywords
+          <input type="number" id="keywordN" value="10" min="1" max="100">
+        </label>
+        <label class="check"><input type="checkbox" id="stop"> Include common words (stopwords)</label>
+      </div>
+
+      <div class="buttons">
+        <button id="analyzeBtn" class="primary">Analyze</button>
+        <button id="cancelBtn" class="ghost" type="button" hidden>Cancel</button>
+        <label id="uploadLabel" class="btn" for="fileInput" title="Text, PDF, DOCX, XLSX, PPTX — up to 7 MB; extracted text up to 1 million characters">Upload file</label>
+        <input type="file" id="fileInput" accept=".txt,.md,.csv,.log,.text,.json,.srt,.pdf,.docx,.xlsx,.pptx" hidden>
+        <span class="spacer"></span>
+        <button id="sampleEn" class="ghost">English sample</button>
+        <button id="sampleAr" class="ghost">Arabic sample</button>
+        <button id="clearBtn" class="ghost">Clear</button>
+      </div>
+      <div id="error" class="error" role="alert" hidden></div>
+    </section>
+
+    <section id="results" hidden>
+      <div class="grid stats" id="stats"></div>
+
+      <div class="grid two">
+        <div class="card">
+          <h2>Language</h2>
+          <div id="language"></div>
+        </div>
+        <div class="card">
+          <h2>Sentiment</h2>
+          <div id="sentiment"></div>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h2>Most frequent words</h2>
+          <div id="topWords"></div>
+        </div>
+        <div class="card">
+          <h2>Keywords</h2>
+          <div id="keywords" class="chips"></div>
+          <h2 class="sub">Repeated word pairs</h2>
+          <div id="bigrams" class="chips"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>Everything runs on your own computer. Your text is never sent anywhere else.</div>
+
+    </div>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
